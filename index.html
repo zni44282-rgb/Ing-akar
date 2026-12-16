@@ -1,406 +1,580 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>နေ့စဉ် အခါ လေ့ကျင့်ရေး</title>
-  <style>
-    :root {
-      --primary: #1e40af;
-      --primary-light: #dbeafe;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 20px 14px;
-      font-family: "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      text-align: center;
-      font-size: 1.6rem;
-      margin: 0 0 16px;
-      color: var(--primary);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      padding: 10px 20px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-      font-family: inherit;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .hidden { display: none; }
-
-    /* Quiz Controls */
-    .quiz-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    select {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-
-    .stats {
-      display: flex;
-      gap: 14px;
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .stat-badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .question-box {
-      text-align: center;
-      padding: 24px 16px;
-      background: #f1f5f9;
-      border-radius: 10px;
-      margin-bottom: 20px;
-    }
-
-    .question-day {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .question-time {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .option-btn {
-      padding: 14px 10px;
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .feedback {
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      min-height: 28px;
-      margin-bottom: 14px;
-    }
-
-    .feedback.ok { color: var(--success); }
-    .feedback.err { color: var(--danger); }
-
-    .next-btn {
-      display: block;
-      margin: 0 auto;
-      padding: 10px 28px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .next-btn:hover { opacity: 0.92; }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      min-width: 680px;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    th {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    td:first-child {
-      font-weight: 700;
-      background: #f1f5f9;
-      white-space: nowrap;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>နေ့စဉ် အခါ လေ့ကျင့်ရေး</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Pyidaungsu';
+            src: url('pyidaungsu.ttf') format('truetype');
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 12px 10px 18px 10px;
+            min-height: 100vh;
+            background: #080C18;
+            color: #F8FAFC;
+            font-family: 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 410px;
+        }
+        .header-title {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: #FACC15;
+            margin: 0 0 10px 0;
+            text-shadow: 0 0 14px rgba(250, 204, 21, 0.3);
+        }
+        /* Mode Tabs */
+        .mode-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #0F1629;
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            margin-bottom: 10px;
+        }
+        .mode-btn {
+            padding: 8px 6px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #94A3B8;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-btn.active {
+            background: linear-gradient(135deg, #E5B94C 0%, #B47B18 100%);
+            color: #0F172A;
+            box-shadow: 0 4px 12px rgba(229, 185, 76, 0.3);
+        }
+        /* Card */
+        .card {
+            background: radial-gradient(circle at 50% 0%, #131C35 0%, #0B1021 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 18px;
+            padding: 14px 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        }
+        .hidden { display: none !important; }
+        /* Top Bar */
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        select {
+            background: #11182D;
+            color: #FDE047;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            outline: none;
+        }
+        .stats {
+            display: flex;
+            gap: 6px;
+        }
+        .stat-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .stat-pill.qcount {
+            background: rgba(250, 204, 21, 0.14);
+            color: #FACC15;
+            border-color: rgba(250, 204, 21, 0.35);
+        }
+        .stat-pill.score {
+            background: rgba(56, 189, 248, 0.14);
+            color: #38BDF8;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+        /* Question Box */
+        .question-box {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.1) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .q-day {
+            display: inline-block;
+            background: rgba(250, 204, 21, 0.16);
+            color: #FDE047;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .q-time {
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 3px;
+        }
+        .q-sub {
+            font-size: 11.5px;
+            color: #94A3B8;
+        }
+        /* Compact Option Buttons */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 11px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: linear-gradient(180deg, #17223B 0%, #0F172A 100%);
+            color: #F1F5F9;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .option-btn:last-child {
+            grid-column: span 2;
+            justify-content: center;
+            gap: 8px;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.97);
+            border-color: #FACC15;
+        }
+        .option-btn.dimmed {
+            opacity: 0.35;
+        }
+        .option-btn.correct {
+            opacity: 1 !important;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(6, 78, 59, 0.55));
+            border: 1.5px solid #34D399;
+            color: #A7F3D0;
+            box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+        }
+        .option-btn.wrong {
+            opacity: 1 !important;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(127, 29, 29, 0.55));
+            border: 1.5px solid #F87171;
+            color: #FECACA;
+            box-shadow: 0 0 14px rgba(248, 113, 113, 0.4);
+            animation: shake 0.32s ease;
+        }
+        /* Premium Feedback Banner */
+        .feedback-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .feedback-card.ok {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #6EE7B7;
+        }
+        .feedback-card.err {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.5);
+            color: #FCA5A5;
+        }
+        .fb-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .feedback-card.ok .fb-icon {
+            background: #10B981;
+            color: #06281E;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+        }
+        .feedback-card.err .fb-icon {
+            background: #EF4444;
+            color: #FFFFFF;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+        }
+        .fb-title {
+            font-size: 13px;
+            font-weight: 700;
+            display: block;
+        }
+        .fb-sub {
+            font-size: 11.5px;
+            color: #E2E8F0;
+            display: block;
+        }
+        /* Next Button */
+        .next-btn {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #FACC15;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #CA8A04 0%, #9A6705 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(202, 138, 4, 0.35);
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .next-btn:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+        .next-btn:active:not(:disabled) { transform: scale(0.98); }
+        /* Final Result Card */
+        .result-box {
+            text-align: center;
+            padding: 20px 12px 10px 12px;
+            border-radius: 16px;
+            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .result-box.pass {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.2) 0%, rgba(11, 16, 33, 0.9) 75%);
+            border: 1.5px solid rgba(52, 211, 153, 0.55);
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.2);
+        }
+        .result-box.fail {
+            background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.2) 0%, rgba(11, 16, 33, 0.9) 75%);
+            border: 1.5px solid rgba(248, 113, 113, 0.55);
+            box-shadow: 0 0 24px rgba(239, 68, 68, 0.2);
+        }
+        .res-badge {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .result-box.pass .res-badge {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #FFFFFF;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.65);
+        }
+        .result-box.fail .res-badge {
+            background: linear-gradient(135deg, #EF4444, #B91C1C);
+            color: #FFFFFF;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.65);
+        }
+        .res-score {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #FDE047;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+        }
+        .res-msg {
+            font-size: 14.5px;
+            font-weight: 700;
+            line-height: 1.65;
+            margin: 0 0 18px 0;
+            padding: 0 6px;
+        }
+        .result-box.pass .res-msg { color: #A7F3D0; }
+        .result-box.fail .res-msg { color: #FECACA; }
+        /* Reference Table */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            min-width: 580px;
+        }
+        th, td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            border-right: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        th {
+            background: #131C35;
+            color: #FACC15;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+        td:first-child, th:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+        }
+        td:first-child {
+            background: #0F1629 !important;
+            color: #38BDF8;
+            font-weight: 700;
+            white-space: nowrap;
+            text-align: left;
+            padding-left: 8px;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>နေ့စဉ် အခါ လေ့ကျင့်ရေး</h1>
+    <div class="container">
+        <h1 class="header-title">နေ့စဉ် အခါ လေ့ကျင့်ရေး</h1>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('quiz', this)">လေ့ကျင့်ခန်း (Quiz)</button>
-      <button class="tab-btn" onclick="switchTab('table', this)">အခါဇယား ကြည့်ရန်</button>
-    </div>
-
-    <!-- Quiz Section -->
-    <div id="quiz-section" class="card">
-      <div class="quiz-top">
-        <div>
-          <label for="dayFilter"><strong>နေ့ရွေးရန် - </strong></label>
-          <select id="dayFilter" onchange="newQuestion()">
-            <option value="all">၇ ရက် အားလုံး</option>
-          </select>
+        <div class="mode-bar">
+            <button class="mode-btn active" onclick="switchTab('quiz', this)">လေ့ကျင့်မည်</button>
+            <button class="mode-btn" onclick="switchTab('table', this)">အခါဇယား</button>
         </div>
-        <div class="stats">
-          <span class="stat-badge">အမှန် - <span id="score">0</span> / <span id="total">0</span></span>
-          <span class="stat-badge">ဆက်တိုက် - <span id="streak">0</span></span>
+
+        <div id="quiz-section" class="card">
+            <div id="quiz-body">
+                <div class="quiz-top">
+                    <select id="dayFilter" onchange="restartQuiz()">
+                        <option value="all">၇ ရက် အားလုံး</option>
+                    </select>
+                    <div class="stats">
+                        <span class="stat-pill qcount">မေးခွန်း <span id="qNum">1</span>/10</span>
+                        <span class="stat-pill score">✓ <span id="score">0</span></span>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <div class="q-day" id="q-day"></div>
+                    <div class="q-time" id="q-time"></div>
+                    <div class="q-sub">မည်သည့်အခါ ဖြစ်သနည်း?</div>
+                </div>
+
+                <div class="options-grid" id="options"></div>
+                <div id="feedback" class="feedback-card hidden"></div>
+                <button class="next-btn" id="nextBtn" onclick="handleNext()" disabled>နောက်မေးခွန်း ➔</button>
+            </div>
+
+            <div id="result-card" class="result-box hidden">
+                <div class="res-badge" id="resBadge"></div>
+                <div class="res-score" id="resScore"></div>
+                <p class="res-msg" id="resMsg"></p>
+                <button class="next-btn" onclick="restartQuiz()">အစမှ ပြန်စမည် ↻</button>
+            </div>
         </div>
-      </div>
 
-      <div class="question-box">
-        <div class="question-day" id="q-day"></div>
-        <div class="question-time" id="q-time"></div>
-      </div>
-
-      <div class="options-grid" id="options"></div>
-      <div class="feedback" id="feedback"></div>
-      <button class="next-btn" id="nextBtn" onclick="newQuestion()">နောက်မေးခွန်း ➔</button>
+        <div id="table-section" class="card hidden">
+            <div class="table-wrap">
+                <table id="akhaTable"></table>
+            </div>
+        </div>
     </div>
 
-    <!-- Reference Table Section -->
-    <div id="table-section" class="card hidden">
-      <div class="table-wrap">
-        <table id="akhaTable"></table>
-      </div>
-    </div>
-  </div>
+    <script>
+        const MAX_Q = 10;
+        const timeSlots = [
+            'နံနက် 6:00 – 7:30',
+            'နံနက် 7:30 – 9:00',
+            'နံနက် 9:00 – 10:30',
+            'နံနက် 10:30 – 12:00',
+            'နေ့လယ် 12:00 – 1:30',
+            'နေ့လယ် 1:30 – 3:00',
+            'ညနေ 3:00 – 4:30',
+            'ညနေ 4:30 – 6:00'
+        ];
+        const akhaData = {
+            'တနင်္ဂနွေနေ့': ['သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ', 'ဂုရု', 'ဘောမ', 'သူရဇ္ဇ'],
+            'တနင်္လာနေ့':  ['စန္ဒြော', 'သောရီ', 'ဂုရု', 'ဘောမ', 'သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော'],
+            'အင်္ဂါနေ့':    ['ဘောမ', 'သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ', 'ဂုရု', 'ဘောမ'],
+            'ဗုဒ္ဓဟူးနေ့':  ['ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ', 'ဂုရု', 'ဘောမ', 'သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ'],
+            'ကြာသပတေးနေ့': ['ဂုရု', 'ဘောမ', 'သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ', 'ဂုရု'],
+            'သောကြာနေ့':   ['သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ', 'ဂုရု', 'ဘောမ', 'သူရဇ္ဇ', 'သောကြ'],
+            'စနေနေ့':      ['သောရီ', 'ဂုရု', 'ဘောမ', 'သူရဇ္ဇ', 'သောကြ', 'ဗုဒ္ဓ', 'စန္ဒြော', 'သောရီ']
+        };
+        const allAkhas = ['သူရဇ္ဇ', 'စန္ဒြော', 'ဘောမ', 'ဗုဒ္ဓ', 'ဂုရု', 'သောကြ', 'သောရီ'];
+        const days = Object.keys(akhaData);
+        let currentAnswer = '', score = 0, qCount = 0, answered = false;
 
-  <script>
-    const timeSlots = [
-      "နံနက် 6:00 မှ 7:30",
-      "နံနက် 7:30 မှ 9:00",
-      "နံနက် 9:00 မှ 10:30",
-      "နံနက် 10:30 မှ 12:00",
-      "နေ့လယ် 12:00 မှ 1:30",
-      "နေ့လယ် 1:30 မှ 3:00",
-      "ညနေ 3:00 မှ 4:30",
-      "ညနေ 4:30 မှ 6:00"
-    ];
-
-    const akhaData = {
-      "တနင်္ဂနွေနေ့": ["သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ"],
-      "တနင်္လာနေ့":  ["စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော"],
-      "အင်္ဂါနေ့":    ["ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ"],
-      "ဗုဒ္ဓဟူးနေ့":  ["ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ"],
-      "ကြာသပတေးနေ့": ["ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု"],
-      "သောကြာနေ့":   ["သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ"],
-      "စနေနေ့":      ["သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ"]
-    };
-
-    const allAkhas = ["သူရဇ္ဇ", "စန္ဒြော", "ဘောမ", "ဗုဒ္ဓ", "ဂုရု", "သောကြ", "သောရီ"];
-    const days = Object.keys(akhaData);
-
-    let currentAnswer = "";
-    let score = 0;
-    let total = 0;
-    let streak = 0;
-    let answered = false;
-
-    // Populate day filter dropdown
-    const dayFilter = document.getElementById("dayFilter");
-    days.forEach(day => {
-      const opt = document.createElement("option");
-      opt.value = day;
-      opt.textContent = day;
-      dayFilter.appendChild(opt);
-    });
-
-    // Build Reference Table
-    function buildTable() {
-      const table = document.getElementById("akhaTable");
-      let html = "<thead><tr><th>အချိန်</th>";
-      days.forEach(d => html += `<th>${d}</th>`);
-      html += "</tr></thead><tbody>";
-
-      timeSlots.forEach((slot, idx) => {
-        html += `<tr><td>${slot}</td>`;
+        const dayFilter = document.getElementById('dayFilter');
         days.forEach(d => {
-          html += `<td>${akhaData[d][idx]} အခါ</td>`;
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d;
+            dayFilter.appendChild(opt);
         });
-        html += "</tr>";
-      });
-      html += "</tbody>";
-      table.innerHTML = html;
-    }
 
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("quiz-section").classList.toggle("hidden", tab !== "quiz");
-      document.getElementById("table-section").classList.toggle("hidden", tab !== "table");
-    }
+        function buildTable() {
+            let html = '<thead><tr><th>အချိန်</th>';
+            days.forEach(d => html += '<th>' + d + '</th>');
+            html += '</tr></thead><tbody>';
+            timeSlots.forEach((slot, idx) => {
+                html += '<tr><td>' + slot + '</td>';
+                days.forEach(d => html += '<td>' + akhaData[d][idx] + '</td>');
+                html += '</tr>';
+            });
+            html += '</tbody>';
+            document.getElementById('akhaTable').innerHTML = html;
+        }
 
-    function newQuestion() {
-      answered = false;
-      const selectedDay = dayFilter.value;
-      const day = selectedDay === "all"
-        ? days[Math.floor(Math.random() * days.length)]
-        : selectedDay;
-      const slotIndex = Math.floor(Math.random() * timeSlots.length);
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('quiz-section').classList.toggle('hidden', tab !== 'quiz');
+            document.getElementById('table-section').classList.toggle('hidden', tab !== 'table');
+        }
 
-      currentAnswer = akhaData[day][slotIndex];
+        function restartQuiz() {
+            score = 0;
+            qCount = 0;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('result-card').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            newQuestion();
+        }
+              function newQuestion() {
+            answered = false;
+            qCount++;
+            document.getElementById('qNum').textContent = qCount;
 
-      document.getElementById("q-day").textContent = day;
-      document.getElementById("q-time").textContent = `${timeSlots[slotIndex]} အထိ — မည်သည့်အခါ ဖြစ်သနည်း?`;
-      document.getElementById("feedback").textContent = "";
-      document.getElementById("feedback").className = "feedback";
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = qCount === MAX_Q ? 'ရလဒ် ကြည့်မည် ➔' : 'နောက်မေးခွန်း ➔';
 
-      const optionsDiv = document.getElementById("options");
-      optionsDiv.innerHTML = "";
+            const sel = dayFilter.value;
+            const day = sel === 'all' ? days[Math.floor(Math.random() * days.length)] : sel;
+            const idx = Math.floor(Math.random() * timeSlots.length);
+            currentAnswer = akhaData[day][idx];
 
-      allAkhas.forEach(akha => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = `${akha} အခါ`;
-        btn.onclick = () => checkAnswer(akha, btn);
-        optionsDiv.appendChild(btn);
-      });
-    }
+            document.getElementById('q-day').textContent = day;
+            document.getElementById('q-time').textContent = timeSlots[idx];
 
-    function checkAnswer(chosen, btn) {
-      if (answered) return;
-      answered = true;
-      total++;
+            const fb = document.getElementById('feedback');
+            fb.className = 'feedback-card hidden';
+            fb.innerHTML = '';
 
-      const buttons = document.querySelectorAll(".option-btn");
-      buttons.forEach(b => b.disabled = true);
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            allAkhas.forEach(akha => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.akha = akha;
+                btn.innerHTML = '<span>' + akha + ' အခါ</span><span class="opt-mark"></span>';
+                btn.onclick = () => checkAnswer(akha, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
 
-      const feedback = document.getElementById("feedback");
+        function checkAnswer(chosen, btn) {
+            if (answered) return;
+            answered = true;
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => { b.disabled = true; b.classList.add('dimmed'); });
 
-      if (chosen === currentAnswer) {
-        score++;
-        streak++;
-        btn.classList.add("correct");
-        feedback.textContent = "မှန်ပါတယ်! (" + currentAnswer + " အခါ)";
-        feedback.classList.add("ok");
-      } else {
-        streak = 0;
-        btn.classList.add("wrong");
-        buttons.forEach(b => {
-          if (b.textContent === `${currentAnswer} အခါ`) {
-            b.classList.add("correct");
-          }
-        });
-        feedback.textContent = "မှားနေပါတယ် — အဖြေမှန်မှာ (" + currentAnswer + " အခါ) ဖြစ်ပါသည်။";
-        feedback.classList.add("err");
-      }
+            const fb = document.getElementById('feedback');
+            if (chosen === currentAnswer) {
+                score++;
+                btn.classList.add('correct');
+                btn.querySelector('.opt-mark').textContent = '✓';
+                fb.className = 'feedback-card ok';
+                fb.innerHTML = '<div class="fb-icon">✓</div><div><span class="fb-title">မှန်ကန်ပါသည်</span><span class="fb-sub">' + currentAnswer + ' အခါ ဖြစ်ပါသည်။</span></div>';
+            } else {
+                btn.classList.add('wrong');
+                btn.querySelector('.opt-mark').textContent = '✕';
+                btns.forEach(b => {
+                    if (b.dataset.akha === currentAnswer) {
+                        b.classList.add('correct');
+                        b.querySelector('.opt-mark').textContent = '✓';
+                    }
+                });
+                fb.className = 'feedback-card err';
+                fb.innerHTML = '<div class="fb-icon">✕</div><div><span class="fb-title">မှားယွင်းနေပါသည်</span><span class="fb-sub">အဖြေမှန်မှာ <b>' + currentAnswer + ' အခါ</b> ဖြစ်ပါသည်။</span></div>';
+            }
+            document.getElementById('score').textContent = score;
+            document.getElementById('nextBtn').disabled = false;
+        }
 
-      document.getElementById("score").textContent = score;
-      document.getElementById("total").textContent = total;
-      document.getElementById("streak").textContent = streak;
-    }
+        function handleNext() {
+            if (!answered) return;
+            if (qCount >= MAX_Q) {
+                showResult();
+            } else {
+                newQuestion();
+            }
+        }
 
-    buildTable();
-    newQuestion();
-  </script>
+        function showResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const card = document.getElementById('result-card');
+            const badge = document.getElementById('resBadge');
+            const scoreEl = document.getElementById('resScore');
+            const msg = document.getElementById('resMsg');
+
+            scoreEl.textContent = 'ရမှတ် - ' + score + ' / ' + MAX_Q;
+            if (score === MAX_Q) {
+                card.className = 'result-box pass';
+                badge.textContent = '✓';
+                msg.textContent = 'ဂုဏ်ယူပါတယ်။ သင့်အား စစ်ဆေးမှု အောင်မြင်ပါတယ်။ ဆက်လက် ကြိုးစားပါ။';
+            } else {
+                card.className = 'result-box fail';
+                badge.textContent = '✕';
+                msg.textContent = 'သင့်အား စစ်ဆေးမှု မအောင်မြင်ပါ။ အခါအား သေချာ စစ်ပါ။ အပျင်းမထူပါနဲ့။';
+            }
+        }
+
+        buildTable();
+        restartQuiz();
+    </script>
 </body>
 </html>
