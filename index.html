@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>နေ့စဉ် အခါ လေ့ကျင့်ရေး</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      margin: 0 0 16px;
+      color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .hidden { display: none; }
+
+    /* Quiz Controls */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .question-day {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .question-time {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      padding: 14px 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feedback.ok { color: var(--success); }
+    .feedback.err { color: var(--danger); }
+
+    .next-btn {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 28px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .next-btn:hover { opacity: 0.92; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 680px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    td:first-child {
+      font-weight: 700;
+      background: #f1f5f9;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>နေ့စဉ် အခါ လေ့ကျင့်ရေး</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz', this)">လေ့ကျင့်ခန်း (Quiz)</button>
+      <button class="tab-btn" onclick="switchTab('table', this)">အခါဇယား ကြည့်ရန်</button>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-section" class="card">
+      <div class="quiz-top">
+        <div>
+          <label for="dayFilter"><strong>နေ့ရွေးရန် - </strong></label>
+          <select id="dayFilter" onchange="newQuestion()">
+            <option value="all">၇ ရက် အားလုံး</option>
+          </select>
+        </div>
+        <div class="stats">
+          <span class="stat-badge">အမှန် - <span id="score">0</span> / <span id="total">0</span></span>
+          <span class="stat-badge">ဆက်တိုက် - <span id="streak">0</span></span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-day" id="q-day"></div>
+        <div class="question-time" id="q-time"></div>
+      </div>
+
+      <div class="options-grid" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextBtn" onclick="newQuestion()">နောက်မေးခွန်း ➔</button>
+    </div>
+
+    <!-- Reference Table Section -->
+    <div id="table-section" class="card hidden">
+      <div class="table-wrap">
+        <table id="akhaTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const timeSlots = [
+      "နံနက် 6:00 မှ 7:30",
+      "နံနက် 7:30 မှ 9:00",
+      "နံနက် 9:00 မှ 10:30",
+      "နံနက် 10:30 မှ 12:00",
+      "နေ့လယ် 12:00 မှ 1:30",
+      "နေ့လယ် 1:30 မှ 3:00",
+      "ညနေ 3:00 မှ 4:30",
+      "ညနေ 4:30 မှ 6:00"
+    ];
+
+    const akhaData = {
+      "တနင်္ဂနွေနေ့": ["သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ"],
+      "တနင်္လာနေ့":  ["စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော"],
+      "အင်္ဂါနေ့":    ["ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ"],
+      "ဗုဒ္ဓဟူးနေ့":  ["ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ"],
+      "ကြာသပတေးနေ့": ["ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု"],
+      "သောကြာနေ့":   ["သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ"],
+      "စနေနေ့":      ["သောရီ", "ဂုရု", "ဘောမ", "သူရဇ္ဇ", "သောကြ", "ဗုဒ္ဓ", "စန္ဒြော", "သောရီ"]
+    };
+
+    const allAkhas = ["သူရဇ္ဇ", "စန္ဒြော", "ဘောမ", "ဗုဒ္ဓ", "ဂုရု", "သောကြ", "သောရီ"];
+    const days = Object.keys(akhaData);
+
+    let currentAnswer = "";
+    let score = 0;
+    let total = 0;
+    let streak = 0;
+    let answered = false;
+
+    // Populate day filter dropdown
+    const dayFilter = document.getElementById("dayFilter");
+    days.forEach(day => {
+      const opt = document.createElement("option");
+      opt.value = day;
+      opt.textContent = day;
+      dayFilter.appendChild(opt);
+    });
+
+    // Build Reference Table
+    function buildTable() {
+      const table = document.getElementById("akhaTable");
+      let html = "<thead><tr><th>အချိန်</th>";
+      days.forEach(d => html += `<th>${d}</th>`);
+      html += "</tr></thead><tbody>";
+
+      timeSlots.forEach((slot, idx) => {
+        html += `<tr><td>${slot}</td>`;
+        days.forEach(d => {
+          html += `<td>${akhaData[d][idx]} အခါ</td>`;
+        });
+        html += "</tr>";
+      });
+      html += "</tbody>";
+      table.innerHTML = html;
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("quiz-section").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("table-section").classList.toggle("hidden", tab !== "table");
+    }
+
+    function newQuestion() {
+      answered = false;
+      const selectedDay = dayFilter.value;
+      const day = selectedDay === "all"
+        ? days[Math.floor(Math.random() * days.length)]
+        : selectedDay;
+      const slotIndex = Math.floor(Math.random() * timeSlots.length);
+
+      currentAnswer = akhaData[day][slotIndex];
+
+      document.getElementById("q-day").textContent = day;
+      document.getElementById("q-time").textContent = `${timeSlots[slotIndex]} အထိ — မည်သည့်အခါ ဖြစ်သနည်း?`;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("feedback").className = "feedback";
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      allAkhas.forEach(akha => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${akha} အခါ`;
+        btn.onclick = () => checkAnswer(akha, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(chosen, btn) {
+      if (answered) return;
+      answered = true;
+      total++;
+
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById("feedback");
+
+      if (chosen === currentAnswer) {
+        score++;
+        streak++;
+        btn.classList.add("correct");
+        feedback.textContent = "မှန်ပါတယ်! (" + currentAnswer + " အခါ)";
+        feedback.classList.add("ok");
+      } else {
+        streak = 0;
+        btn.classList.add("wrong");
+        buttons.forEach(b => {
+          if (b.textContent === `${currentAnswer} အခါ`) {
+            b.classList.add("correct");
+          }
+        });
+        feedback.textContent = "မှားနေပါတယ် — အဖြေမှန်မှာ (" + currentAnswer + " အခါ) ဖြစ်ပါသည်။";
+        feedback.classList.add("err");
+      }
+
+      document.getElementById("score").textContent = score;
+      document.getElementById("total").textContent = total;
+      document.getElementById("streak").textContent = streak;
+    }
+
+    buildTable();
+    newQuestion();
+  </script>
+</body>
+</html>
